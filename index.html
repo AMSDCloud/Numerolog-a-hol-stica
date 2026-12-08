@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Numerológico Holístico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14102b;--card:#1f1940;--line:#3a3168;--txt:#ece8fa;--mut:#aca4d0;--gold:#e6bd6a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#33275f,var(--bg) 60%) fixed;color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:880px;margin:auto;padding:32px 16px 60px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.2;margin:0 0 10px}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);text-align:center;color:var(--gold)}
+h2{font-size:1.9rem;color:var(--gold);margin-top:40px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:1.35rem}
+.sub,.mut{color:var(--mut)} .sub{text-align:center;margin:0 auto 28px;max-width:600px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#120e27;color:var(--txt);font:inherit;color-scheme:dark}
+button{background:var(--gold);color:#201700;border:0;border-radius:9px;padding:13px 22px;font:600 1rem Inter,sans-serif;cursor:pointer}
+button.sec{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+details summary{cursor:pointer;color:var(--gold);margin:14px 0}
+.num{font:700 3rem/1 'Cormorant Garamond',serif;color:var(--gold);float:left;margin:0 16px 6px 0;min-width:48px;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile b{display:block;font:700 2.4rem 'Cormorant Garamond',serif;color:var(--gold)}
+.tile span{font-size:.8rem;color:var(--mut)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 11px;margin:3px 3px 0 0;font-size:.82rem}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.lo{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center}
+.lo div{height:70px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:600}
+.bar{height:9px;background:#120e27;border-radius:9px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.now{background:#34295f}
+#informe{display:none} .err{color:#ff9d9d}
+footer{font-size:.82rem;color:var(--mut);text-align:center;margin-top:40px}
+@media print{
+ body{background:#fff;color:#111}.no-print,form{display:none!important}
+ .card,.tile{background:#fff;border-color:#ccc;break-inside:avoid}
+ h1,h2,.num,.tile b,.lo div{color:#6b4a00}.sub,.mut,.tile span,footer{color:#444}.now{background:#eee}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Mapa Numerológico Holístico</h1>
+<p class="sub">Tu nombre y tu fecha de nacimiento leídos en conjunto: esencia, alma, aprendizajes, ciclos y prácticas para integrar mente, cuerpo, emoción y espíritu.</p>
+
+<form id="f" class="card">
+ <div class="grid">
+  <div><label for="nombre">Nombres de nacimiento (como en el DNI)</label><input id="nombre" required placeholder="María Sol"></div>
+  <div><label for="apellido">Apellidos de nacimiento</label><input id="apellido" required placeholder="González"></div>
+  <div><label for="fecha">Fecha de nacimiento</label><input id="fecha" type="date" required min="1900-01-01"></div>
+  <div><label for="usado">Nombre que usás hoy (opcional)</label><input id="usado" placeholder="Sol González"></div>
+  <div><label for="foco">¿Qué área querés mirar en especial?</label>
+   <select id="foco"><option value="general">Panorama general</option><option value="amor">Amor y vínculos</option><option value="trabajo">Trabajo y vocación</option><option value="dinero">Dinero y abundancia</option><option value="espiritu">Camino espiritual</option></select></div>
+  <div><label for="anio">Año a pronosticar</label><input id="anio" type="number" min="1900" max="2100" required></div>
+ </div>
+ <details><summary>Sumar compatibilidad con otra persona (opcional)</summary>
+  <div class="grid">
+   <div><label for="nombre2">Su nombre</label><input id="nombre2"></div>
+   <div><label for="fecha2">Su fecha de nacimiento</label><input id="fecha2" type="date" min="1900-01-01"></div>
+  </div>
+ </details>
+ <p><label for="intencion">Tu pregunta o intención (opcional)</label><textarea id="intencion" rows="2" placeholder="¿Qué necesito comprender en esta etapa?"></textarea></p>
+ <button type="submit">Revelar mi mapa</button>
+ <p class="err" id="err" role="alert"></p>
+ <p class="mut">🔒 Todo se calcula en tu dispositivo. Tus datos no se envían ni se guardan.</p>
+</form>
+
+<div id="informe"></div>
+<footer>La numerología es una herramienta simbólica de autoconocimiento y reflexión, sin validez científica. No reemplaza el consejo médico, psicológico, legal ni financiero.</footer>
+</div>
+
+<script>
+/* ===== Base de conocimiento ===== */
+const K = ['titulo','esencia','luz','sombra','amor','trabajo','dinero','alma','mascara','chakra','elemento','planeta','color','cristal','arcano','practica','afirmacion'];
+const N = {};
+const add = (n,a) => N[n] = Object.fromEntries(K.map((k,i)=>[k,a[i]]));
+add(1,['El Pionero','Venís a desarrollar identidad, iniciativa y coraje para abrir caminos propios.','liderazgo, originalidad, determinación, autonomía','ego, impaciencia, aislamiento o, en el otro extremo, miedo a destacarte','Necesitás admiración mutua y espacio propio. El desafío es compartir el mando.','Emprender, dirigir, innovar, lanzar proyectos.','Generás recursos cuando tomás la iniciativa; cuidá las decisiones impulsivas.','ser protagonista de tu vida y decidir con libertad','segura, independiente y con empuje','Plexo solar','Fuego','Sol','Rojo y dorado','Ojo de tigre','El Mago','Empezá cada mañana definiendo una sola acción valiente y hacela antes del mediodía.','Confío en mi dirección y doy el primer paso.']);
+add(2,['El Mediador','Tu aprendizaje pasa por la cooperación, la sensibilidad y el arte de construir con otros.','empatía, diplomacia, escucha, paciencia, intuición','dependencia, indecisión, hipersensibilidad, callar para evitar conflictos','Buscás intimidad y reciprocidad. Pedí lo que necesitás sin esperar que lo adivinen.','Mediación, acompañamiento, equipos, atención, terapias, asesoría.','Prosperás en sociedades con acuerdos claros; poné precio justo a tu ayuda.','paz, compañía y sentirte parte','amable, cercana y confiable','Sacro','Agua','Luna','Naranja y plata','Piedra luna','La Sacerdotisa','Respirá 5 minutos con una mano en el vientre y anotá qué sentís antes de responder a otros.','Mi sensibilidad es fortaleza y mis necesidades también cuentan.']);
+add(3,['El Comunicador','Venís a expresar, crear e inspirar alegría a través de la palabra y el arte.','creatividad, carisma, optimismo, facilidad de palabra','dispersión, superficialidad, crítica, tapar el dolor con humor','Necesitás juego, conversación y reconocimiento. Animate a la profundidad.','Comunicación, ventas, docencia, diseño, contenidos, espectáculo.','El dinero fluye con tu creatividad y se escapa sin orden: presupuestá.','expresarte, disfrutar y ser escuchado','simpática, expresiva y creativa','Laríngeo','Fuego','Júpiter','Amarillo','Citrino','La Emperatriz','Escribí, dibujá o cantá 10 minutos diarios sin juzgar el resultado.','Expreso mi verdad con alegría y termino lo que creo.']);
+add(4,['El Constructor','Tu camino es dar forma: orden, método y bases sólidas que perduren.','disciplina, constancia, lealtad, sentido práctico','rigidez, exceso de trabajo, resistencia al cambio, terquedad','Demostrás amor con hechos. Sumá ternura y espontaneidad.','Administración, técnica, construcción, procesos, seguridad, gestión.','Tu fortaleza es el ahorro y el plan a largo plazo.','estabilidad, certezas y hacer las cosas bien','seria, responsable y sólida','Raíz','Tierra','Urano','Verde y marrón','Jaspe rojo','El Emperador','Caminá descalzo o en contacto con la naturaleza y sostené una rutina simple durante 21 días.','Construyo paso a paso y me permito ser flexible.']);
+add(5,['El Explorador','Venís a experimentar la libertad con responsabilidad y a adaptarte al cambio.','versatilidad, curiosidad, magnetismo, audacia','inconstancia, excesos, huida del compromiso, ansiedad','Necesitás aventura y aire. El compromiso elegido no es una jaula.','Ventas, viajes, marketing, medios, emprendimientos dinámicos.','Ingresos variables: creá un fondo de reserva antes de arriesgar.','libertad, variedad y experiencias nuevas','inquieta, atractiva y moderna','Laríngeo','Aire','Mercurio','Turquesa','Aguamarina','El Hierofante','Movete: baile, caminata o bici. Después, 5 minutos de quietud total.','Soy libre y elijo con conciencia dónde quedarme.']);
+add(6,['El Guardián','Tu aprendizaje es el amor responsable: cuidar, armonizar y embellecer sin olvidarte de vos.','generosidad, responsabilidad, sentido estético, protección','control, sacrificio excesivo, perfeccionismo, culpa','El hogar y el compromiso son centrales. Cuidá sin dirigir la vida ajena.','Salud, educación, hogar, estética, gastronomía, servicio.','La abundancia llega al servir bien y aprender a cobrar sin culpa.','amar, ser necesitado y vivir en armonía','cálida, protectora y responsable','Corazón','Tierra','Venus','Rosa y verde','Cuarzo rosa','Los Enamorados','Dedicate un acto de autocuidado diario antes de cuidar a alguien más.','Me cuido con el mismo amor con que cuido.']);
+add(7,['El Buscador','Venís a investigar la verdad, profundizar y confiar en tu sabiduría interior.','análisis, intuición, profundidad, observación','aislamiento, desconfianza, frialdad, exceso mental','Necesitás confianza y silencio compartido. Abrí lo que sentís.','Investigación, tecnología, análisis, docencia especializada, terapias.','Mejor especializarte y ser referente que perseguir cantidad.','comprender, tener paz y tiempo a solas','reservada, inteligente y enigmática','Tercer ojo','Agua','Neptuno','Violeta','Amatista','El Carro','Meditá 10 minutos en silencio y llevá un diario de sueños e intuiciones.','Confío en la vida aunque no tenga todas las respuestas.']);
+add(8,['El Realizador','Tu camino une poder personal y ética: lograr, administrar y devolver.','visión, autoridad, eficacia, resiliencia','ambición desmedida, control, dureza, medirte solo por resultados','Buscás un par fuerte. Soltá el control y mostrá vulnerabilidad.','Dirección, negocios, finanzas, supervisión, inmobiliaria.','Gran potencial material cuando hay justicia en el dar y recibir.','lograr, tener solvencia y dejar huella','fuerte, capaz y con autoridad','Plexo solar','Tierra','Saturno','Negro y burdeos','Pirita','La Justicia','Revisá cada semana ingresos, tiempo y descanso: los tres son capital.','Uso mi poder para crear bienestar para mí y para otros.']);
+add(9,['El Humanista','Venís a servir, comprender y cerrar ciclos con compasión.','compasión, idealismo, amplitud de mirada, creatividad','melancolía, apego al pasado, salvar a todos, decepción','Amás en grande. Elegí vínculos recíprocos, no proyectos de rescate.','Causas sociales, arte, salud, enseñanza, ayuda comunitaria.','El dinero circula; ordenalo para que tu generosidad sea sostenible.','ayudar, trascender y vivir con sentido','generosa, madura y carismática','Corona','Fuego','Marte','Carmesí y blanco','Cuarzo cristal','El Ermitaño','Practicá un ritual de cierre: escribí lo que soltás y agradecé lo aprendido.','Suelto con amor y doy desde la plenitud.']);
+add(11,['El Inspirador (maestro 11)','Número maestro: canal de intuición e inspiración. Vibra alto y también tensiona. Contiene al 2.','intuición, visión, sensibilidad espiritual, capacidad de inspirar','nerviosismo, autoexigencia, dudas, vivir en las nubes','Buscás conexión de alma. Bajá el ideal a la persona real.','Guía, comunicación inspiradora, arte, terapias, innovación.','Prospera al dar forma concreta a las intuiciones.','inspirar y vivir una verdad superior','magnética, sensible y diferente','Tercer ojo','Aire','Luna y Urano','Blanco y plata','Selenita','La Fuerza','Respiración 4-4-6 y límites claros de pantallas para cuidar tu sistema sensible.','Soy un canal claro y mantengo los pies en la tierra.']);
+add(22,['El Arquitecto (maestro 22)','Número maestro: materializar grandes visiones en beneficio colectivo. Contiene al 4.','visión práctica, liderazgo, capacidad de construir en grande','presión interna, miedo a la propia magnitud, control','Necesitás un vínculo que acompañe tu proyecto sin quedar en segundo plano.','Proyectos de impacto, organizaciones, infraestructura, dirección.','Gran capacidad de crear patrimonio con propósito.','dejar una obra que mejore la vida de muchos','competente, serena y poderosa','Raíz y corona','Tierra','Plutón','Dorado y cobre','Turmalina negra','El Loco','Dividí tu gran visión en tareas semanales y delegá una cada vez.','Materializo mi visión con paciencia y en equipo.']);
+add(33,['El Maestro del Amor (maestro 33)','Número maestro: enseñar y sanar desde el amor incondicional. Contiene al 6.','compasión, entrega, creatividad al servicio, guía','martirio, cargar con lo ajeno, agotamiento','Amás profundamente. El amor propio es tu requisito.','Enseñanza, acompañamiento, arte sanador, liderazgo de servicio.','Cobrar por tu don permite sostenerlo.','amar sin condiciones y aliviar el sufrimiento','tierna, sabia y contenedora','Corazón y corona','Agua','Neptuno y Venus','Rosa dorado','Kunzita','El Mundo (asociación de cierre del ciclo)','Meditación de corazón e intención de decir que no cuando haga falta.','Doy amor sin abandonarme.']);
+
+const ANIO = [,['Siembra y comienzos','Iniciá, decidí, lanzá. Lo que plantes marca los próximos nueve años.'],['Gestación y alianzas','Paciencia, acuerdos y detalles. No fuerces los tiempos.'],['Expansión y expresión','Mostrate, creá, comunicá y ampliá tu red. Cuidá la dispersión.'],['Cimientos y trabajo','Ordená, planificá y consolidá. El esfuerzo rinde.'],['Cambio y movimiento','Oportunidades, viajes, giros. Elegí con flexibilidad y mesura.'],['Responsabilidad y amor','Familia, hogar, compromisos y reparación de vínculos.'],['Introspección y estudio','Pausá, capacitate, revisá. La calidad antes que la cantidad.'],['Cosecha y poder','Resultados, dinero, liderazgo. Actuá con ética.'],['Cierre y liberación','Concluí, soltá y despejá espacio para el nuevo ciclo.']];
+const LECCION = [,'afirmarte, decidir y confiar en tu iniciativa','cooperar, escuchar y tener paciencia','expresarte sin miedo y disfrutar','sostener orden, método y constancia','abrirte al cambio y usar bien la libertad','asumir compromisos y cuidar sin controlar','reflexionar, estudiar y confiar en tu interior','manejar dinero y autoridad con equilibrio','mirar más allá de vos y practicar compasión'];
+const DESAFIO = ['Desafío abierto: no hay una traba única; podés elegir a conciencia qué fortalecer.','Afirmarte sin imponerte; dejar de depender de la aprobación.','Manejar la sensibilidad y poner límites con suavidad.','Expresar lo que sentís sin dispersarte ni autocensurarte.','Disciplina sin rigidez: terminar lo que empezás.','Libertad con responsabilidad; evitar excesos y huidas.','Soltar el perfeccionismo y aceptar a otros como son.','Confiar y compartir en vez de aislarte.','Relación sana con el dinero, el poder y el control.'];
+const DEUDA = {13:'Deuda 13/4: transformar la pereza o la sensación de injusticia en trabajo constante y paso a paso.',14:'Deuda 14/5: moderación. Usar la libertad sin excesos ni dependencias.',16:'Deuda 16/7: soltar el orgullo; las crisis invitan a reconstruir desde la autenticidad.',19:'Deuda 19/1: aprender a pedir ayuda y liderar sin egoísmo.'};
+const ARCOS = {'123':'Intelecto (mente)','456':'Voluntad','789':'Acción','147':'Practicidad','258':'Equilibrio emocional','369':'Memoria y creatividad','159':'Determinación','357':'Espiritualidad'};
+
+/* ===== Cálculos ===== */
+const sum = a => a.reduce((x,y)=>x+y,0);
+const digits = n => String(n).split('').reduce((a,d)=>a+ +d,0);
+const red = (n,m=true) => { while(n>9 && !(m&&[11,22,33].includes(n))) n=digits(n); return n; };
+const val = c => (c.charCodeAt(0)-65)%9+1;
+const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z\s-]/g,'').split(/[\s-]+/).filter(Boolean);
+// La Y cuenta como vocal cuando no tiene otra vocal al lado (Yvonne, Mary)
+const isVowel = (w,i) => 'AEIOU'.includes(w[i]) || (w[i]==='Y' && !/[AEIOU]/.test((w[i-1]||'')+(w[i+1]||'')));
+const debts = new Set();
+function track(t){ let x=t; while(x>9){ if(DEUDA[x]) debts.add(x); x=digits(x);} }
+function nameNum(words, filter){
+  const parts = words.map(w=>{ const t=sum([...w].filter((c,i)=>filter(w,i)).map(val)); track(t); return red(t); });
+  const t = sum(parts); track(t); return red(t);
+}
+const all=()=>true, vow=(w,i)=>isVowel(w,i), con=(w,i)=>!isVowel(w,i);
+function dateParts(s){ const [y,m,d]=s.split('-').map(Number); return {y,m,d}; }
+function lifePath({y,m,d}){ const t=red(m)+red(d)+red(digits(y)); track(t); return red(t); }
+
+/* ===== Vista ===== */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const tags = o => [['Chakra',o.chakra],['Elemento',o.elemento],['Astro',o.planeta],['Color',o.color],['Cristal',o.cristal],['Arcano',o.arcano]].map(([a,b])=>`<span class="tag">${a}: ${b}</span>`).join('');
+const bloque = (n,t,body) => `<div class="card"><div class="num">${n}</div><h3>${t}</h3>${body}</div>`;
+const p = (a,b) => `<p><strong>${a}:</strong> ${b}</p>`;
+
+function render(){
+  debts.clear();
+  const words = clean($('nombre').value+' '+$('apellido').value);
+  const first = clean($('nombre').value), f=$('fecha').value, anio=+$('anio').value;
+  const hoy = new Date();
+  if(!first.length || !clean($('apellido').value).length) throw 'Ingresá nombres y apellidos con letras.';
+  const b = dateParts(f);
+  if(new Date(b.y,b.m-1,b.d)>hoy) throw 'La fecha de nacimiento no puede ser futura.';
+  if(anio<b.y) throw 'El año a pronosticar debe ser posterior al nacimiento.';
+
+  const vida=lifePath(b), expr=nameNum(words,all), alma=nameNum(words,vow), pers=nameNum(words,con);
+  track(b.d); const dia=red(b.d);
+  const madurez=red(vida+expr), actitud=red(b.d+b.m,false);
+  const equil=red(sum(words.map(w=>val(w[0]))),false);
+  const letters=words.join('').split(''), cnt=Array(10).fill(0); letters.forEach(c=>cnt[val(c)]++);
+  const max=Math.max(...cnt), pasion=cnt.map((c,i)=>c===max?i:0).filter(Boolean);
+  const faltan=[1,2,3,4,5,6,7,8,9].filter(i=>!cnt[i]);
+
+  // Ciclos, pináculos y desafíos
+  const m=red(b.m,false), d=red(b.d,false), y=red(digits(b.y),false);
+  const p1=red(m+d), p2=red(d+y), pin=[p1,p2,red(p1+p2),red(m+y)];
+  const c1=Math.abs(m-d), c2=Math.abs(d-y), des=[c1,c2,Math.abs(c1-c2),Math.abs(m-y)];
+  const fin=36-red(vida,false), rangos=[`0 a ${fin}`,`${fin+1} a ${fin+9}`,`${fin+10} a ${fin+18}`,`${fin+19} en adelante`];
+  const edad = anio-b.y;
+  const etapa = edad<=fin?0:edad<=fin+9?1:edad<=fin+18?2:3;
+
+  const personalYear = a => red(red(b.d,false)+red(b.m,false)+red(digits(a),false),false);
+  const ap=personalYear(anio);
+  const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const mesAct=hoy.getMonth(), apHoy=personalYear(hoy.getFullYear()), mp=red(apHoy+mesAct+1,false), dp=red(mp+hoy.getDate(),false);
+
+  const V=N[vida], E=N[expr], A=N[alma], P=N[pers];
+  const nombre=esc($('usado').value.trim() || $('nombre').value.trim());
+  const foco=$('foco').value, q=esc($('intencion').value.trim());
+  let h=`<h2>Mapa de ${nombre}</h2><p class="mut">${esc($('nombre').value+' '+$('apellido').value)} · ${b.d}/${b.m}/${b.y}</p>
+  <div class="tiles">${[['Camino de vida',vida],['Expresión',expr],['Alma',alma],['Personalidad',pers],['Día natal',dia],['Madurez',madurez],['Año personal '+anio,ap]].map(([t,n])=>`<div class="tile"><b>${n}</b><span>${t}</span></div>`).join('')}</div>`;
+
+  h+=`<h2>1. Tu núcleo</h2>`;
+  h+=bloque(vida,`Camino de vida · ${V.titulo}`,`<p>${V.esencia}</p>${p('Dones',V.luz)}${p('Sombra a integrar',V.sombra)}${p('Amor',V.amor)}${p('Vocación',V.trabajo)}${p('Dinero',V.dinero)}${tags(V)}`);
+  h+=bloque(expr,`Expresión o destino · ${E.titulo}`,`<p>Es el talento que traés y cómo estás llamado a desplegarlo.</p>${p('Talentos',E.luz)}${p('Terreno fértil',E.trabajo)}${p('Alerta',E.sombra)}`);
+  h+=bloque(alma,`Impulso del alma · ${A.titulo}`,`<p>En lo íntimo anhelás <strong>${A.alma}</strong>. Cuando esto falta aparecen: ${A.sombra}.</p>`);
+  h+=bloque(pers,`Personalidad · ${P.titulo}`,`<p>La primera impresión que das es la de una persona <strong>${P.mascara}</strong>.</p>`);
+  h+=bloque(dia,`Don del día natal`,`<p>Un recurso a mano todos los días: ${N[dia].luz}.</p>`);
+  h+=bloque(madurez,`Número de madurez · ${N[madurez].titulo}`,`<p>Cobra fuerza a partir de los 35-45 años: ${N[madurez].esencia}</p>`);
+  h+=bloque(actitud,`Actitud`,`<p>Tu reacción espontánea ante lo nuevo: mostrás ${N[actitud].luz}; bajo presión, ${N[actitud].sombra}.</p>`);
+
+  const u=clean($('usado').value);
+  if(u.length){ const keep=new Set(debts); const x=nameNum(u,all), xa=nameNum(u,vow), xp=nameNum(u,con); debts.clear(); keep.forEach(v=>debts.add(v));
+    h+=bloque(x,`Vibración del nombre actual · ${N[x].titulo}`,`<p>El nombre que usás suma una capa a tu expresión de nacimiento (${expr}), sin reemplazarla. Potencia: ${N[x].luz}.</p>${p('Alma actual',xa)}${p('Imagen actual',xp)}`); }
+
+  h+=`<h2>2. Karma y potencial oculto</h2>`;
+  h+=`<div class="card"><h3>Lecciones kármicas</h3>${faltan.length?'<p>Números ausentes en tu nombre; son músculos a entrenar:</p><ul>'+faltan.map(n=>`<li><strong>${n}:</strong> aprender a ${LECCION[n]}.</li>`).join('')+'</ul>':'<p>Tu nombre contiene los nueve números: contás con un repertorio amplio. El reto es enfocarlo.</p>'}</div>`;
+  h+=`<div class="card"><h3>Deudas kármicas</h3>${debts.size?[...debts].map(x=>`<p>${DEUDA[x]}</p>`).join(''):'<p>No aparecen las deudas 13, 14, 16 ni 19 en tus números principales.</p>'}</div>`;
+  h+=`<div class="card"><h3>Pasión oculta: ${pasion.join(', ')}</h3>${pasion.map(n=>`<p><strong>${n}:</strong> una fuerza muy presente en vos: ${N[n].luz}. En exceso: ${N[n].sombra}.</p>`).join('')}
+  ${p('Respuesta subconsciente ('+(9-faltan.length)+'/9)',(9-faltan.length)>=8?'ante una crisis solés tener muchos recursos; cuidá no sobreanalizar.':(9-faltan.length)>=6?'respondés con recursos suficientes; ganás aplomo con la práctica.':'ante lo inesperado te conviene frenar, respirar y pedir apoyo antes de actuar.')}
+  ${p('Número de equilibrio ('+equil+')','en un conflicto, volvé a tu centro apoyándote en: '+N[equil].luz+'.')}</div>`;
+  const w=first[0], pv=[...w].find((c,i)=>isVowel(w,i));
+  h+=`<div class="card"><h3>Letras clave de tu primer nombre</h3>${p('Piedra angular ('+w[0]+')','cómo encarás los comienzos: '+N[val(w[0])].luz+'.')}${pv?p('Primera vocal ('+pv+')','tu reacción interna: deseo de '+N[val(pv)].alma+'.'):''}${p('Piedra de toque ('+w.slice(-1)+')','cómo cerrás procesos: con '+N[val(w.slice(-1))].luz+'; atención a '+N[val(w.slice(-1))].sombra+'.')}</div>`;
+
+  const planos=[['Mental (pensar)','AGHJLNP'],['Físico (hacer)','DEMW'],['Emocional (sentir)','BIORSTXZ'],['Intuitivo (percibir)','CFKQUVY']].map(([t,s])=>[t,letters.filter(c=>s.includes(c)).length]);
+  const top=[...planos].sort((a,b)=>b[1]-a[1])[0], low=[...planos].sort((a,b)=>a[1]-b[1])[0];
+  h+=`<h2>3. Equilibrio holístico</h2><div class="card"><h3>Planos de expresión</h3>${planos.map(([t,n])=>`<div>${t} · ${n}</div><div class="bar"><i style="width:${n/letters.length*100}%"></i></div>`).join('')}<p>Tu puerta de entrada natural es el plano <strong>${top[0].toLowerCase()}</strong>. El que pide más atención es el <strong>${low[0].toLowerCase()}</strong>.</p></div>`;
+
+  const bd=f.replace(/-/g,'').split('').map(Number).filter(Boolean);
+  const has=n=>bd.includes(n);
+  const llenas=Object.entries(ARCOS).filter(([k])=>[...k].every(n=>has(+n))), vacias=Object.entries(ARCOS).filter(([k])=>[...k].every(n=>!has(+n)));
+  h+=`<div class="card"><h3>Rejilla pitagórica de nacimiento</h3><div class="lo">${[3,6,9,2,5,8,1,4,7].map(n=>`<div>${String(n).repeat(bd.filter(x=>x===n).length)||'·'}</div>`).join('')}</div>
+  ${p('Flechas de fortaleza',llenas.length?llenas.map(([k,t])=>`${t} (${k.split('').join('-')})`).join(', '):'ninguna completa; tus fortalezas se construyen combinando áreas')}
+  ${p('Flechas a cultivar',vacias.length?vacias.map(([k,t])=>`${t} (${k.split('').join('-')})`).join(', '):'no hay líneas totalmente vacías')}</div>`;
+
+  const core=[...new Set([vida,expr,alma,pers])];
+  h+=`<div class="card"><h3>Tu botiquín simbólico y rituales</h3><div class="tbl"><table><tr><th>N.º</th><th>Chakra / color / cristal</th><th>Práctica</th><th>Afirmación</th></tr>${core.map(n=>`<tr><td>${n}</td><td>${N[n].chakra}<br>${N[n].color}<br>${N[n].cristal}</td><td>${N[n].practica}</td><td><em>“${N[n].afirmacion}”</em></td></tr>`).join('')}</table></div></div>`;
+
+  h+=`<h2>4. Etapas de tu vida</h2><div class="card"><h3>Tres grandes ciclos</h3>${[['Formativo (hasta los '+fin+' aprox.)',red(b.m)],['Productivo (de los '+(fin+1)+' a los '+(fin+27)+')',red(b.d)],['Cosecha (desde los '+(fin+28)+')',red(digits(b.y))]].map(([t,n])=>p(t+' · '+n,N[n].esencia)).join('')}</div>
+  <div class="card"><h3>Pináculos y desafíos</h3><p class="mut">La fila resaltada corresponde a tu etapa en ${anio}.</p><div class="tbl"><table><tr><th>Edad</th><th>Pináculo (oportunidad)</th><th>Desafío</th></tr>${pin.map((n,i)=>`<tr class="${i===etapa?'now':''}"><td>${rangos[i]}</td><td><strong>${n} · ${N[n].titulo}</strong><br>${N[n].luz}</td><td><strong>${des[i]}</strong><br>${DESAFIO[des[i]]}</td></tr>`).join('')}</table></div></div>`;
+
+  h+=`<h2>5. Pronóstico ${anio}</h2>${bloque(ap,`Año personal · ${ANIO[ap][0]}`,`<p>${ANIO[ap][1]}</p>`)}
+  <div class="card"><h3>Mes a mes</h3><div class="tbl"><table>${meses.map((t,i)=>{const n=red(ap+i+1,false);return `<tr class="${anio===hoy.getFullYear()&&i===mesAct?'now':''}"><td>${t}</td><td><strong>${n}</strong></td><td><strong>${ANIO[n][0]}.</strong> ${ANIO[n][1]}</td></tr>`}).join('')}</table></div>
+  ${p('Tu día de hoy ('+dp+')',ANIO[dp][1])}</div>
+  <div class="card"><h3>Próximos nueve años</h3><div class="tiles">${Array.from({length:9},(_,i)=>{const a=anio+i,n=personalYear(a);return `<div class="tile"><b>${n}</b><span>${a}<br>${ANIO[n][0]}</span></div>`}).join('')}</div></div>`;
+
+  if($('fecha2').value){
+    const keep=new Set(debts); const v2=lifePath(dateParts($('fecha2').value)); debts.clear(); keep.forEach(v=>debts.add(v));
+    const a=red(vida,false), c=red(v2,false), tri=n=>[[1,5,7],[2,4,8],[3,6,9]].findIndex(t=>t.includes(n));
+    const txt=a===c?['Espejo','Se reconocen fácil y también se reflejan las sombras. Conviene repartir roles.']:tri(a)===tri(c)?['Afinidad natural','Comparten ritmo y valores. El reto es no acomodarse.']:(a+c)%2===0?['Complementariedad','Hay puntos en común y diferencias que suman si se conversan.']:['Aprendizaje','Ritmos distintos: crecen con acuerdos explícitos y respeto por las diferencias.'];
+    h+=`<h2>6. Compatibilidad</h2>${bloque(red(vida+v2),`${nombre} (${vida}) + ${esc($('nombre2').value.trim()||'la otra persona')} (${v2}) · ${txt[0]}`,`<p>${txt[1]}</p>${p('Aportás',V.luz)}${p('Te aporta',N[v2].luz)}${p('A cuidar',V.sombra+' / '+N[v2].sombra)}`)}`;
+  }
+
+  const FOCO={
+    general:['Síntesis de áreas',`Vocación: ${E.trabajo} Vínculos: ${V.amor}`],
+    amor:['Amor y vínculos',`${V.amor} Tu alma busca ${A.alma}, pero mostrás una imagen ${P.mascara}: contá lo que no se ve.`],
+    trabajo:['Trabajo y vocación',`Combiná tu camino (${V.trabajo}) con tu expresión (${E.trabajo}) Este año: ${ANIO[ap][1]}`],
+    dinero:['Dinero y abundancia',`${V.dinero} Apoyate además en ${E.luz}. Este año: ${ANIO[ap][1]}`],
+    espiritu:['Camino espiritual',`${V.practica} Integrá la sombra del ${vida}: ${V.sombra}.`]}[foco];
+  const rel = vida===expr?'Tu propósito y tus talentos vibran igual: gran coherencia, con riesgo de mirar la vida desde un solo ángulo.':`Tu propósito (${vida}) pide ${V.luz.split(',')[0]} y tus talentos (${expr}) ofrecen ${E.luz.split(',')[0]}: tu fórmula está en combinarlos.`;
+  const rel2 = alma===pers?'Lo que sentís y lo que mostrás coinciden: transmitís autenticidad.':`Por dentro buscás ${A.alma}; por fuera te ven ${P.mascara}. Acercar ambas cosas te dará paz.`;
+  h+=`<h2>Síntesis integradora</h2><div class="card"><p>${rel}</p><p>${rel2}</p><h3>Tu foco: ${FOCO[0]}</h3><p>${FOCO[1]}</p>
+  ${q?`<h3>Tu pregunta</h3><p><em>“${q}”</em></p><p>Respondela mirando tu año ${ap} (${ANIO[ap][0].toLowerCase()}): ¿qué acción concreta respeta este momento y expresa tu ${vida}, ${V.titulo}?</p>`:''}
+  <h3>Plan de 21 días</h3><ol><li><strong>Días 1 a 7, observar:</strong> registrá cuándo aparece esto: ${V.sombra}.</li><li><strong>Días 8 a 14, entrenar:</strong> ${faltan.length?'practicá '+LECCION[faltan[0]]+'.':V.practica}</li><li><strong>Días 15 a 21, integrar:</strong> ${E.practica}</li></ol>
+  <h3>Preguntas para tu diario</h3><ul><li>¿Dónde estoy usando mis dones (${V.luz})?</li><li>¿Qué parte de mí que anhela ${A.alma} estoy postergando?</li><li>¿Qué tengo que soltar o empezar en ${anio}?</li></ul></div>
+  <p class="no-print"><button onclick="window.print()">Guardar como PDF / Imprimir</button> <button class="sec" onclick="location.reload()">Nuevo análisis</button></p>`;
+  $('informe').innerHTML=h;
+}
+
+$('anio').value=new Date().getFullYear();
+$('f').addEventListener('submit',e=>{
+  e.preventDefault(); $('err').textContent='';
+  try{ render(); $('informe').style.display='block'; $('informe').scrollIntoView({behavior:'smooth'}); }
+  catch(x){ $('err').textContent=typeof x==='string'?x:'No se pudo generar el análisis. Revisá los datos.'; console.error(x); }
+});
+</script>
+</body>
+</html>
